@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konstitutsiya - Huquqiy davlat poydevori</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 40px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            font-size: 1em;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-number {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1.1em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .center-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+
+        .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                width: 95%;
+                height: 90vh;
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+                margin-bottom: 15px;
+            }
+
+            h2 {
+                font-size: 1.4em;
+                margin-bottom: 15px;
+            }
+
+            h3 {
+                font-size: 1.15em;
+                margin-top: 12px;
+            }
+
+            p {
+                font-size: 0.95em;
+                line-height: 1.6;
+            }
+
+            li {
+                font-size: 0.9em;
+                margin-bottom: 8px;
+            }
+
+            .box {
+                padding: 18px;
+                margin: 15px 0;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .navigation {
+                bottom: 15px;
+                gap: 10px;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 0.95em;
+            }
+
+            .slide-number {
+                top: 15px;
+                right: 15px;
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            h2 {
+                font-size: 1.2em;
+            }
+
+            p {
+                font-size: 0.88em;
+            }
+
+            li {
+                font-size: 0.85em;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-number">
+        <span id="current-slide">1</span> / <span id="total-slides">10</span>
+    </div>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Kirish -->
+        <div class="slide active">
+            <h2>📜 Kirish</h2>
+            
+            <div class="box">
+                <p style="font-size: 1.15em; line-height: 1.8;">
+                    <strong class="highlight">Konstitutsiya</strong> – bu davlat va jamiyat hayotining eng muhim hujjati bo'lib, u insonning barcha huquq va erkinliklarini kafolatlaydi.
+                </p>
+            </div>
+
+            <div class="box">
+                <p>
+                    U davlat boshqaruvi, fuqarolik huquqlari, majburiyatlar va jamiyat tartibini belgilab beradi.
+                </p>
+            </div>
+
+            <div class="box" style="background: linear-gradient(135deg, #ffd89b15 0%, #19547b15 100%); border-left-color: #ffa726;">
+                <p style="font-size: 1.1em;">
+                    <strong>Har bir fuqaro uni bilishi, unga amal qilishi va himoya qilishi zarur.</strong>
+                </p>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <p style="font-size: 1.05em; color: #667eea; font-weight: bold;">
+                    Tayyorladi: Jurabekov Jonibek, Shavkatov Shavkat, To'lqinov Shohjahon
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Konstitutsiyaning hayotdagi o'rni -->
+        <div class="slide">
+            <h2>🌟 Konstitutsiyaning hayotdagi o'rni</h2>
+            
+            <div class="box">
+                <p>
+                    Konstitutsiya bizga quyidagi asosiy huquqlarni beradi:
+                </p>
+                <ul>
+                    <li><strong class="highlight">Ta'lim olish</strong> – har bir fuqaro o'qish va bilim olish huquqiga ega</li>
+                    <li><strong class="highlight">Sog'liqni saqlash</strong> – tibbiy xizmatdan foydalanish imkoniyati</li>
+                    <li><strong class="highlight">Fikr bildirish</strong> – o'z fikrini erkin ifoda etish huquqi</li>
+                    <li><strong class="highlight">Daxlsizlik</strong> – shaxsiy hayot va mulkning daxlsizligi</li>
+                    <li><strong class="highlight">Erkinlik</strong> – harakat qilish va tanlov huquqi</li>
+                    <li><strong class="highlight">Qonun oldida tenglik</strong> – barcha fuqarolar teng huquqlarga ega</li>
+                </ul>
+            </div>
+
+            <div class="box" style="background: #d4edda; border-left-color: #28a745;">
+                <p style="font-size: 1.1em;">
+                    <strong>U tufayli biz xavfsiz, barqaror va adolatli jamiyatda yashaymiz.</strong> Har bir qaror va qonun Konstitutsiyaga tayanadi.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Huquqlarni himoya qilishdagi ahamiyati -->
+        <div class="slide">
+            <h2>🛡️ Huquqlarni himoya qilishdagi ahamiyati</h2>
+            
+            <div class="box">
+                <p>
+                    <strong class="highlight">Konstitutsiya har bir fuqaroning huquqlarini himoya qilish uchun asosiy kafolatdir.</strong> U orqali inson huquqlari quyidagi tarzda himoyalanadi:
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>⚖️ Sud orqali himoya</h3>
+                <p>
+                    Agar sizning huquqlaringiz buzilsa, sud orqali adolatni tiklash imkoniyati mavjud.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>🏛️ Davlat organlari orqali himoya</h3>
+                <p>
+                    Davlat tuzilmalari fuqarolar huquqlarini ta'minlash va himoya qilish bilan shug'ullanadi.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>📋 Qonunlar orqali himoya</h3>
+                <p>
+                    Barcha qonunlar Konstitutsiyaga asoslangan va inson huquqlarini himoya qilishga qaratilgan.
+                </p>
+            </div>
+
+            <div class="box" style="background: #fff3cd; border-left-color: #ffc107;">
+                <p style="font-size: 1.1em;">
+                    <strong>Hech bir shaxs yoki tashkilot Konstitutsiyaga zid ravishda harakat qila olmaydi.</strong> Bu — jamiyatdagi adolat va tartibning poydevoridir.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 4: Agar Konstitutsiya bo'lmaganida -->
+        <div class="slide">
+            <h2>⚠️ Agar Konstitutsiya bo'lmaganida</h2>
+            
+            <div class="box" style="background: #f8d7da; border-left-color: #dc3545;">
+                <p>
+                    Agar Konstitutsiya bo'lmaganida, jamiyatda quyidagi salbiy holatlar yuzaga kelgan bo'lardi:
+                </p>
+            </div>
+
+            <div class="box" style="border-left-color: #ff6b6b;">
+                <h3>🔴 Tartibsizlik va adolatsizlik</h3>
+                <p>
+                    Jamiyatda tartibsizlik, adolatsizlik va huquqbuzarlik kuchaygan bo'lardi. Aniq qoidalar yo'qligi xaos keltirib chiqarardi.
+                </p>
+            </div>
+
+            <div class="box" style="border-left-color: #ff7979;">
+                <h3>🔴 Huquqlarni himoya qilish imkonsiz</h3>
+                <p>
+                    Insonlar o'z huquqlarini himoya qila olmagan bo'lardi. Kuchlilar zaiflarni ezgan bo'lardi.
+                </p>
+            </div>
+
+            <div class="box" style="border-left-color: #ff8888;">
+                <h3>🔴 Davlat boshqaruvida qat'iylik yo'qolib ketishi</h3>
+                <p>
+                    Davlat boshqaruvida qat'iylik yo'qolib, fuqarolar o'rtasida ishonchsizlik paydo bo'lardi.
+                </p>
+            </div>
+
+            <div class="box" style="border-left-color: #ff9999;">
+                <h3>🔴 Taraqqiyot sustlashishi</h3>
+                <p>
+                    Barqaror huquqiy muhit bo'lmaganda, iqtisodiy va ijtimoiy taraqqiyot to'xtab qolgan bo'lardi.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Inson huquqlarining bugungi kundagi o'rni -->
+        <div class="slide">
+            <h2>👤 Inson huquqlarining bugungi kundagi o'rni</h2>
+            
+            <div class="box" style="background: #d1ecf1; border-left-color: #17a2b8;">
+                <p style="font-size: 1.1em;">
+                    <strong>Bugungi kunda inson huquqlari davlat siyosatining markazida turadi.</strong>
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>📚 Erkin ta'lim olish</h3>
+                <p>
+                    Fuqarolarga sifatli ta'lim olish, o'z bilimlarini oshirish va kasbiy rivojlanish imkoniyati berilgan.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>🏥 Sog'liqni saqlash</h3>
+                <p>
+                    Har bir inson tibbiy xizmatdan foydalanish va sog'lom hayot kechirish huquqiga ega.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>🗣️ Shaxsiy fikrini erkin ifoda etish</h3>
+                <p>
+                    So'z erkinligi ta'minlangan va har bir fuqaro o'z fikri va e'tiqodini erkin bildirishi mumkin.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>⚖️ Qonun oldida teng bo'lish</h3>
+                <p>
+                    Barcha fuqarolar qonun oldida teng va bir xil huquqlarga ega.
+                </p>
+            </div>
+
+            <div class="box" style="background: #d4edda; border-left-color: #28a745;">
+                <p style="font-size: 1.1em;">
+                    <strong>Inson huquqlariga hurmat jamiyat barqarorligining muhim omilidir.</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Qonun ustuvorligi -->
+        <div class="slide">
+            <h2>⚖️ Qonun ustuvorligi</h2>
+            
+            <div class="box" style="background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);">
+                <p style="font-size: 1.15em;">
+                    <strong class="highlight">Qonun ustuvorligi</strong> – bu davlatda hech kim qonundan ustun bo'lmasligini anglatadi.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>👥 Barchaga barobar tatbiq etiladi</h3>
+                <p>
+                    Qonun barchaga barobar tatbiq etiladi – prezidentdan oddiy fuqarogacha. Hech kim qonun ustida turmasligi kerak.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>✅ Adolatli boshqaruv ta'minlanadi</h3>
+                <p>
+                    Qonun ustuvorligi orqali adolatli boshqaruv, fuqarolarning ishonchi va barqarorlik ta'minlanadi.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>📈 Tartib va taraqqiyot</h3>
+                <p>
+                    Qonun ustuvorligi mavjud bo'lgan jamiyatda tartib va taraqqiyot bo'ladi, investitsiyalar ko'payadi, iqtisodiyot rivojlanadi.
+                </p>
+            </div>
+
+            <div class="box" style="background: #e7f3ff; border-left-color: #2196f3;">
+                <p style="font-size: 1.1em;">
+                    <strong>Qonun ustuvorligi – huquqiy davlatning asosiy belgisidir!</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Vatanparvarlik va fuqarolik mas'uliyati -->
+        <div class="slide">
+            <h2>🇺🇿 Vatanparvarlik va fuqarolik mas'uliyati</h2>
+            
+            <div class="box">
+                <p style="font-size: 1.1em;">
+                    <strong class="highlight">Vatanparvarlik</strong> – bu shunchaki Vatanni sevish emas, balki mas'uliyatli fuqaro bo'lishdir.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>📜 Qonunlarga rioya qilish</h3>
+                <p>
+                    Har bir fuqaro davlat qonunlariga rioya qilishi va ularni hurmat qilishi kerak.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>🤝 Jamiyatga foyda keltirish</h3>
+                <p>
+                    O'z bilimi, mehnati va sa'y-harakatlari bilan jamiyat taraqqiyotiga hissa qo'shish.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>⚖️ Huquqlarni hurmat qilish</h3>
+                <p>
+                    Boshqa insonlarning huquqlarini hurmat qilish va ularni himoya qilishda ishtirok etish.
+                </p>
+            </div>
+
+            <div class="box" style="background: #fff3cd; border-left-color: #ffc107;">
+                <p style="font-size: 1.1em;">
+                    <strong>Fuqarolik mas'uliyati kuchli bo'lgan inson davlat va jamiyat hayotida faol ishtirok etadi, o'z burchlarini bajaradi va Konstitutsiyani himoya qiladi.</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Loyiha jarayonida bajarilgan ishlar -->
+        <div class="slide">
+            <h2>🔬 Loyiha jarayonida bajarilgan ishlar</h2>
+            
+            <div class="box">
+                <h3>📖 1. Chuqur o'rganish</h3>
+                <p>
+                    Guruh bo'lib Konstitutsiya mazmunini chuqur o'rganildi. Asosiy moddalar, tamoyillar va kafolatlar tahlil qilindi.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>🎯 2. Rollarni taqsimlash</h3>
+                <p>
+                    Rollar taqsimlanib, har bir a'zoga mas'uliyat yuklandi: tadqiqotchi, ijodkor, dizayner va taqdimotchi.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>📊 3. Ma'lumot yig'ish va tahlil qilish</h3>
+                <p>
+                    Kerakli ma'lumotlar yig'ildi, dalillar tahlil qilindi va muhim faktlar ajratib olindi.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>🎨 4. Slaydlar tayyorlash</h3>
+                <p>
+                    Professional va tushunarli slaydlar tayyorlandi, vizual materiallar ishlab chiqildi.
+                </p>
+            </div>
+
+            <div class="box">
+                <h3>🎤 5. Taqdimot</h3>
+                <p>
+                    Har bir a'zo o'z vazifasini bajardi. Yakunda loyiha jamoaviy tarzda taqdim etildi va muammoli savollarga mantiqiy javoblar berildi.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Kutilayotgan natijalar -->
+        <div class="slide">
+            <h2>🎯 Kutilayotgan natijalar</h2>
+            
+            <div class="box" style="background: #d4edda; border-left-color: #28a745;">
+                <h3>📚 Bilimlar mustahkamlandi</h3>
+                <p>
+                    O'quvchilar Konstitutsiya haqidagi bilimlarini mustahkamladi va chuqur tushunishga erishdi.
+                </p>
+            </div>
+
+            <div class="box" style="background: #d1ecf1; border-left-color: #17a2b8;">
+                <h3>🧠 Huquqiy tafakkur rivojlandi</h3>
+                <p>
+                    Huquqiy tafakkur rivojlandi va muammolarni qonuniy nuqtai nazardan tahlil qilish qobiliyati shakllandi.
+                </p>
+            </div>
+
+            <div class="box" style="background: #fff3cd; border-left-color: #ffc107;">
+                <h3>🇺🇿 Fuqarolik mas'uliyati oshdi</h3>
+                <p>
+                    Fuqarolik mas'uliyati oshdi va o'z Vatani oldidagi burchi yanada chuqurroq anglandi.
+                </p>
+            </div>
+
+            <div class="box" style="background: #f8d7da; border-left-color: #dc3545;">
+                <h3>🤝 Ko'nikmalar shakllandi</h3>
+                <p>
+                    Jamoada ishlash, ma'lumot yig'ish va uni tizimli tarzda taqdim etish ko'nikmalari shakllandi.
+                </p>
+            </div>
+
+            <div class="box" style="background: #e7f3ff; border-left-color: #2196f3;">
+                <p style="font-size: 1.1em; text-align: center;">
+                    <strong>Konstitutsiyaning hayotdagi o'rni chuqur anglab yetildi!</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Xulosa -->
+        <div class="slide">
+            <div class="center-content">
+                <h2 style="text-align: center;">✨ Xulosa</h2>
+                
+                <div class="box" style="margin-top: 30px; padding: 35px; background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);">
+                    <p style="font-size: 1.25em; line-height: 2; text-align: center;">
+                        <strong>Konstitutsiya — huquqiy davlat va baxtiyor jamiyatning poydevoridir.</strong>
+                    </p>
+                    <p style="font-size: 1.15em; line-height: 2; margin-top: 25px; text-align: center;">
+                        U inson huquqlarini himoya qiladi, adolat va tartibni ta'minlaydi.
+                    </p>
+                    <p style="font-size: 1.15em; line-height: 2; margin-top: 25px; text-align: center;">
+                        Har bir fuqaro uni bilishi, unga amal qilishi va himoya qilishi kerak.
+                    </p>
+                </div>
+
+                <div class="box" style="margin-top: 30px; background: #fff3cd; border-left-color: #ffc107;">
+                    <p style="font-size: 1.2em; text-align: center; color: #333;">
+                        <strong>Konstitutsiyani chuqur anglash — har birimizning fuqarolik burchimizdir.</strong>
+                    </p>
+                </div>
+
+                <p style="margin-top: 50px; font-size: 1.6em; color: #667eea; text-align: center;">
+                    <strong>E'tiboringiz uchun rahmat! 🙏</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button id="prev-btn" onclick="changeSlide(-1)">⬅️ Orqaga</button>
+        <button id="next-btn" onclick="changeSlide(1)">Keyingisi ➡️</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[n - 1].classList.add('active');
+            
+            document.getElementById('current-slide').textContent = n;
+            document.getElementById('prev-btn').disabled = n === 1;
+            document.getElementById('next-btn').disabled = n === totalSlides;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            showSlide(currentSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        showSlide(1);
+    </script>
+</body>
+</html>
